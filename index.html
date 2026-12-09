@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Readers, Big Dreams</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<main class="reader-shell">
+  <header><div class="brand">LITTLE READERS, <span>BIG DREAMS</span></div><div class="tagline">Every book opens a new world.</div></header>
+  <section class="book-heading"><div><p class="eyebrow">YOUR READING CORNER</p><h1 id="book-title">A Little Book to Explore</h1></div><button id="fullscreen" class="quiet">⛶ Fullscreen</button></section>
+  <section class="reader" aria-label="Book reader">
+    <div class="page-stage"><div id="page-wrap" class="page-wrap"><canvas id="page-canvas"></canvas></div></div>
+    <div class="controls"><button id="prev" aria-label="Previous page">← Previous</button><span id="page-count">Page 1 of 1</span><button id="next" aria-label="Next page">Next →</button></div>
+    <div class="tools"><button id="zoom-out" class="quiet">− Zoom</button><button id="zoom-in" class="quiet">+ Zoom</button></div>
+  </section>
+  <section class="audio-section"><h2>Listen and read</h2><div id="audio-list"><p class="muted">Audio will appear here when added for this book.</p></div></section>
+  <footer>Little Readers, Big Dreams · Read, listen and discover.</footer>
+</main>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
