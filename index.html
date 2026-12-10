@@ -4,14 +4,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Little Readers, Big Dreams</title>
-  <meta http-equiv="refresh" content="0; url=pdflip-test/">
-  <link rel="canonical" href="pdflip-test/">
+
+  <title>Hansel and Gretel | Little Readers, Big Dreams</title>
+
+  <link rel="stylesheet" href="pdflip.css">
+  <script src="pdflip.global.js" defer></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f6f1e6;
+      font-family: Arial, sans-serif;
+    }
+
+    .reader-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #20364b;
+      text-align: center;
+      font-size: clamp(24px, 4vw, 34px);
+      margin: 10px 0 20px;
+    }
+
+    .audio-section {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .audio-section h2 {
+      color: #20364b;
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+
+    audio {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    [data-pdflip] {
+      width: 100%;
+      margin: 20px auto;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 8px;
+      }
+
+      h1 {
+        margin: 8px 0 16px;
+      }
+
+      .audio-section {
+        padding: 12px 8px;
+        margin-bottom: 16px;
+      }
+
+      .audio-section h2 {
+        font-size: 16px;
+      }
+
+      [data-pdflip] {
+        margin: 12px auto;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <p>
-    Opening the reader...
-    <a href="pdflip-test/">Click here if you are not redirected.</a>
-  </p>
+  <main class="reader-container">
+
+    <h1>Hansel and Gretel</h1>
+
+    <section class="audio-section">
+      <h2>Listen to the Story</h2>
+
+      <audio controls preload="metadata">
+        <source
+          src="../audio/WhatsApp%20Audio%202026-12-09%20at%2023.29.26.mpeg"
+          type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+    </section>
+
+    <div data-pdflip="../books/Hansel_and_Gretel_searchable_pages_1-45.pdf"></div>
+
+  </main>
 </body>
 </html>
