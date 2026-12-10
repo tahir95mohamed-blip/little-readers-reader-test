@@ -23,11 +23,11 @@ body {
 }
 
 .reader-shell {
-  width: min(1500px, 100%);
+  width: min(1600px, 100%);
   height: 100vh;
   min-height: 480px;
   margin: 0 auto;
-  padding: 12px 22px;
+  padding: 10px 18px;
   background: var(--cream);
   display: flex;
   flex-direction: column;
@@ -37,7 +37,7 @@ body {
 header {
   flex-shrink: 0;
   border-bottom: 1px solid #d9cfbd;
-  padding-bottom: 8px;
+  padding-bottom: 7px;
 }
 
 .brand {
@@ -64,7 +64,7 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin: 9px 0;
+  margin: 8px 0;
 }
 
 .eyebrow {
@@ -88,6 +88,11 @@ button {
   padding: 10px 14px;
   cursor: pointer;
   font: 13px Arial, sans-serif;
+  transition: background .2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--teal);
 }
 
 button:disabled {
@@ -105,19 +110,20 @@ button:disabled {
 .reader-layout {
   flex: 1;
   min-height: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
-/* Compact audio player above the book */
+/* Audio player */
 
 .audio-section {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   background: #eee7d9;
   border: 1px solid #ddd1bd;
   border-radius: 12px;
@@ -165,7 +171,7 @@ button:disabled {
   margin: 4px 0;
 }
 
-/* Large book display */
+/* Book display */
 
 .reader {
   flex: 1;
@@ -174,10 +180,13 @@ button:disabled {
   background: #e8e0d2;
   border: 1px solid #d8cbb7;
   border-radius: 14px;
-  padding: 9px;
+  padding: 7px;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
+
+/* Independently scrollable reading area */
 
 .page-stage {
   flex: 1;
@@ -188,7 +197,9 @@ button:disabled {
   align-items: flex-start;
   overflow: auto;
   overscroll-behavior: contain;
-  padding: 8px;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  padding: 6px;
   scrollbar-width: auto;
 }
 
@@ -199,8 +210,19 @@ button:disabled {
   line-height: 0;
   transform-origin: center;
   transition: opacity .18s ease;
-  margin: auto;
 }
+
+#page-canvas,
+#second-page-canvas {
+  display: block;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  flex-shrink: 0;
+  background: white;
+}
+
+/* Page-turn animation */
 
 .page-wrap.turn-next {
   animation: turnNext .28s ease;
@@ -232,21 +254,16 @@ button:disabled {
   }
 }
 
-canvas {
-  display: block;
-  max-width: none;
-  height: auto;
-}
-
-/* Page navigation and zoom */
+/* Navigation and zoom controls */
 
 .controls {
   flex-shrink: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 14px;
-  margin-top: 7px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
   font: 13px Arial, sans-serif;
 }
 
@@ -254,22 +271,45 @@ canvas {
   flex-shrink: 0;
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  margin-top: 6px;
+  margin-top: 5px;
 }
 
-/* Fullscreen includes audio and book */
+#page-mode {
+  background: var(--teal);
+  color: white;
+  border: 1px solid #286762;
+  font-weight: bold;
+}
+
+#page-mode:hover:not(:disabled) {
+  background: var(--navy);
+}
+
+#page-mode:disabled {
+  opacity: .45;
+}
+
+/* Fullscreen */
 
 .reader-layout:fullscreen {
   width: 100%;
   height: 100%;
-  padding: 14px;
+  min-height: 0;
+  padding: 12px;
   background: var(--cream);
-  gap: 10px;
+  gap: 8px;
 }
 
 .reader-layout:fullscreen .reader {
   flex: 1;
+  min-height: 0;
+}
+
+.reader-layout:fullscreen .page-stage {
+  min-height: 0;
 }
 
 footer {
@@ -277,8 +317,8 @@ footer {
   text-align: center;
   color: #8a806f;
   font: 11px Arial, sans-serif;
-  padding-top: 7px;
-  margin-top: 7px;
+  padding-top: 6px;
+  margin-top: 5px;
   border-top: 1px solid #d9cfbd;
 }
 
@@ -286,33 +326,42 @@ footer {
 
 @media (max-width: 850px) {
   .reader-shell {
-    padding: 12px;
+    padding: 10px;
   }
 
   .audio-section {
     gap: 10px;
   }
+
+  .reader {
+    padding: 6px;
+  }
+
+  .page-stage {
+    padding: 5px;
+  }
 }
 
 /* Mobile */
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   .reader-shell {
     width: 100%;
-    height: auto;
-    min-height: 100vh;
-    padding: 12px;
-    overflow: visible;
+    height: 100vh;
+    min-height: 480px;
+    padding: 8px;
   }
 
   .reader-layout {
-    flex: none;
+    flex: 1;
+    min-height: 0;
   }
 
   .audio-section {
     align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
+    padding: 8px;
   }
 
   .audio-item {
@@ -325,20 +374,24 @@ footer {
   }
 
   .reader {
-    height: 65vh;
-    min-height: 380px;
+    min-height: 0;
+    padding: 5px;
   }
 
   .page-stage {
-    min-height: 0;
+    padding: 4px;
   }
 
   .controls {
-    gap: 7px;
+    gap: 6px;
   }
 
   .controls button {
-    padding: 9px;
+    padding: 9px 10px;
+  }
+
+  .tools {
+    gap: 6px;
   }
 
   .book-heading {
@@ -348,10 +401,45 @@ footer {
   .reader-layout:fullscreen {
     height: 100%;
     min-height: 0;
-    overflow: auto;
+    padding: 8px;
+    overflow: hidden;
   }
 
   .reader-layout:fullscreen .reader {
     min-height: 0;
+  }
+
+  footer {
+    padding-top: 4px;
+  }
+}
+
+/* Short laptop screens */
+
+@media (max-height: 650px) and (min-width: 651px) {
+  .reader-shell {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  header {
+    padding-bottom: 4px;
+  }
+
+  .book-heading {
+    margin: 5px 0;
+  }
+
+  .audio-section {
+    padding: 5px 10px;
+  }
+
+  .reader-layout {
+    gap: 5px;
+  }
+
+  footer {
+    padding-top: 3px;
+    margin-top: 3px;
   }
 }
