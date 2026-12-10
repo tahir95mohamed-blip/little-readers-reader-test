@@ -166,7 +166,39 @@
   }
 
   // Render one PDF page onto a canvas.
-  async function drawPage(pageNumber, targetCanvas, targetCtx, scale) {
+ 
+async function drawPage(pageNumber, targetCanvas, targetCtx, scale) {
+    if (!pageNumber || pageNumber > pdf.numPages) {
+      targetCanvas.style.display = 'none';
+      return;
+    }
+
+    const pdfPage = await pdf.getPage(pageNumber);
+    const viewport = pdfPage.getViewport({ scale });
+
+    const pixelRatio = Math.min(
+      window.devicePixelRatio || 1,
+      2
+    );
+
+    targetCanvas.width = Math.floor(viewport.width * pixelRatio);
+    targetCanvas.height = Math.floor(viewport.height * pixelRatio);
+
+    targetCanvas.style.width = viewport.width + 'px';
+    targetCanvas.style.height = viewport.height + 'px';
+    targetCanvas.style.display = 'block';
+
+    await pdfPage.render({
+      canvasContext: targetCtx,
+      viewport,
+      transform: [
+        pixelRatio, 0,
+        0, pixelRatio,
+        0, 0
+      ]
+    }).promise;
+}
+
     if (!pageNumber || pageNumber > pdf.numPages) {
       targetCanvas.style.display = 'none';
       return;
