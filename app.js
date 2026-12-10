@@ -106,15 +106,19 @@
   modeButton.addEventListener('click', () => {
     if (mobileQuery.matches) return;
 
+    // Preserve the current reading position.
+    if (!twoPageMode && page > 1 && page % 2 !== 0) {
+      page--;
+    }
+
     twoPageMode = !twoPageMode;
-    page = 1;
     zoom = 1;
 
     updateMode();
     resetScroll();
     render();
     controls();
-  });
+});
 
   mobileQuery.addEventListener('change', () => {
     updateMode();
