@@ -9,6 +9,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
+
   <main class="reader-shell">
 
     <header>
@@ -26,7 +27,17 @@
 
     <section class="reader-layout" aria-label="Reading area">
 
+      <!-- AUDIO PLAYER AT THE TOP -->
+      <section class="audio-section">
+        <h2>Listen and read</h2>
+        <div id="audio-list">
+          <p class="muted">Audio will appear here when added for this book.</p>
+        </div>
+      </section>
+
+      <!-- BOOK READER BELOW THE AUDIO -->
       <section class="reader" aria-label="Book reader">
+
         <div class="page-stage">
           <div id="page-wrap" class="page-wrap">
             <canvas id="page-canvas"></canvas>
@@ -43,14 +54,8 @@
           <button id="zoom-out" class="quiet">− Zoom</button>
           <button id="zoom-in" class="quiet">+ Zoom</button>
         </div>
-      </section>
 
-      <aside class="audio-section">
-        <h2>Listen and read</h2>
-        <div id="audio-list">
-          <p class="muted">Audio will appear here when added for this book.</p>
-        </div>
-      </aside>
+      </section>
 
     </section>
 
@@ -62,6 +67,6 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+
 </body>
 </html>
-
