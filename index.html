@@ -1,72 +1,110 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Little Readers, Big Dreams</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Hansel and Gretel | Little Readers, Big Dreams</title>
+
+  <link rel="stylesheet" href="pdflip.css">
+  <script src="pdflip.global.js" defer></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f6f1e6;
+      font-family: Arial, sans-serif;
+    }
+
+    .reader-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #20364b;
+      text-align: center;
+      font-size: clamp(24px, 4vw, 34px);
+      margin: 10px 0 20px;
+    }
+
+    .audio-section {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .audio-section h2 {
+      color: #20364b;
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+
+    audio {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    [data-pdflip] {
+      width: 100%;
+      margin: 20px auto;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 8px;
+      }
+
+      h1 {
+        margin: 8px 0 16px;
+      }
+
+      .audio-section {
+        padding: 12px 8px;
+        margin-bottom: 16px;
+      }
+
+      .audio-section h2 {
+        font-size: 16px;
+      }
+
+      [data-pdflip] {
+        margin: 12px auto;
+      }
+    }
+  </style>
 </head>
+
 <body>
+  <main class="reader-container">
 
-  <main class="reader-shell">
+    <h1>Hansel and Gretel</h1>
 
-    <header>
-      <div class="brand">LITTLE READERS, <span>BIG DREAMS</span></div>
-      <div class="tagline">Every book opens a new world.</div>
-    </header>
+    <section class="audio-section">
+      <h2>Listen to the Story</h2>
 
-    <section class="book-heading">
-      <div>
-        <p class="eyebrow">YOUR READING CORNER</p>
-        <h1 id="book-title">A Little Book to Explore</h1>
-      </div>
-      <button id="fullscreen" class="quiet">⛶ Fullscreen</button>
+      <audio controls preload="metadata">
+        <source
+          src="../audio/WhatsApp%20Audio%202026-12-09%20at%2023.29.26.mpeg"
+          type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
     </section>
 
-    <section class="reader-layout" aria-label="Reading area">
-
-      <!-- AUDIO PLAYER AT THE TOP -->
-      <section class="audio-section">
-        <h2>Listen and read</h2>
-        <div id="audio-list">
-          <p class="muted">Audio will appear here when added for this book.</p>
-        </div>
-      </section>
-
-      <!-- BOOK READER BELOW THE AUDIO -->
-      <section class="reader" aria-label="Book reader">
-
-        <div class="page-stage">
-          <div id="page-wrap" class="page-wrap">
-            <canvas id="page-canvas"></canvas>
-          </div>
-        </div>
-
-        <div class="controls">
-          <button id="prev" aria-label="Previous page">← Previous</button>
-          <span id="page-count">Page 1 of 1</span>
-          <button id="next" aria-label="Next page">Next →</button>
-        </div>
-
-        <div class="tools">
-          <button id="zoom-out" class="quiet">− Zoom</button>
-          <button id="zoom-in" class="quiet">+ Zoom</button>
-        </div>
-
-      </section>
-
-    </section>
-
-    <footer>
-      Little Readers, Big Dreams · Read, listen and discover.
-    </footer>
+    <div data-pdflip="../books/Hansel_and_Gretel_searchable_pages_1-45.pdf"></div>
 
   </main>
-
-  <script src="config.js"></script>
-  <script src="app.js"></script>
-
 </body>
 </html>
