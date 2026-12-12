@@ -1,27 +1,126 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Little Readers, Big Dreams</title>
+
+  <!-- Book configuration -->
+  <script src="book-config.js"></script>
+
+  <!-- Shared PDFlip reader files -->
+  <link rel="stylesheet" href="../pdflip-test/pdflip.css">
+  <script src="../pdflip-test/pdflip.global.js" defer></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #f6f1e6;
+      font-family: Arial, sans-serif;
+    }
+
+    .reader-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      color: #20364b;
+      text-align: center;
+      font-size: clamp(24px, 4vw, 34px);
+      margin: 10px 0 20px;
+    }
+
+    .audio-section {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto 24px;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .audio-section h2 {
+      color: #20364b;
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+
+    audio {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    [data-pdflip] {
+      width: 100%;
+      margin: 20px auto;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 8px;
+      }
+
+      h1 {
+        margin: 8px 0 16px;
+      }
+
+      .audio-section {
+        padding: 12px 8px;
+        margin-bottom: 16px;
+      }
+
+      .audio-section h2 {
+        font-size: 16px;
+      }
+
+      [data-pdflip] {
+        margin: 12px auto;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <main class="reader-container">
 
-  <h1 id="book-title">Loading book...</h1>
+    <h1 id="book-title"></h1>
 
-  <div id="book-reader"></div>
+    <section class="audio-section">
+      <h2>Listen to the Story</h2>
 
-  <audio id="book-audio" controls>
-    Your browser does not support audio.
-  </audio>
+      <audio id="book-audio" controls preload="metadata">
+        Your browser does not support audio playback.
+      </audio>
+    </section>
 
-  <script src="book-config.js"></script>
+    <div id="book-reader"></div>
+
+  </main>
 
   <script>
-    document.getElementById("book-title").textContent = BOOK_CONFIG.title;
+    document.title = BOOK_CONFIG.title + " | Little Readers, Big Dreams";
 
-    document.getElementById("book-audio").src = BOOK_CONFIG.audio;
+    document.getElementById("book-title").textContent =
+      BOOK_CONFIG.title;
+
+    document.getElementById("book-audio").src =
+      BOOK_CONFIG.audio;
+
+    document.getElementById("book-reader").setAttribute(
+      "data-pdflip",
+      BOOK_CONFIG.pdf
+    );
   </script>
 
 </body>
