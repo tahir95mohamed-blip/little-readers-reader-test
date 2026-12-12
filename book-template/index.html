@@ -1,1 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Readers, Big Dreams</title>
+</head>
 
+<body>
+
+  <h1 id="book-title">Loading book...</h1>
+
+  <div id="book-reader"></div>
+
+  <audio id="book-audio" controls>
+    Your browser does not support audio.
+  </audio>
+
+  <script src="book-config.js"></script>
+
+  <script>
+    document.getElementById("book-title").textContent = BOOK_CONFIG.title;
+
+    document.getElementById("book-audio").src = BOOK_CONFIG.audio;
+  </script>
+
+</body>
+</html>
