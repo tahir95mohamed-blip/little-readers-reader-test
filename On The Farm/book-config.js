@@ -1,6 +1,5 @@
 const BOOK_CONFIG = {
-  title: "Book Title",
-  pdf: "../books/book.pdf",
-  audio: "../audio/book.mp3"
+  title: "On the Farm",
+  pdf: "../books/On the Farm.pdf",
+  audio: "../audio/On the Farm.mp3"
 };
-
