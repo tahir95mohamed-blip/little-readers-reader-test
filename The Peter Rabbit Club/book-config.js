@@ -1,6 +1,3 @@
-const BOOK_CONFIG = {
-  title: "Book Title",
-  pdf: "../books/book.pdf",
-  audio: "../audio/book.mp3"
-};
-
+title: "The Peter Rabbit Club",
+pdf: "../books/the peter rabbit club book.pdf",
+audio: "../audio/the peter rabbit club audio.mpeg"
