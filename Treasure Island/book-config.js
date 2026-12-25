@@ -1,6 +1,5 @@
 const BOOK_CONFIG = {
-  title: "Book Title",
-  pdf: "../books/book.pdf",
-  audio: "../audio/book.mp3"
+  title: "Treasure Island",
+  pdf: "../books/treasure Island book.pdf",
+  audio: "../audio/new treasure island audio.mpeg"
 };
-
